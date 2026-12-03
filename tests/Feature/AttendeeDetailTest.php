@@ -113,3 +113,17 @@ it('after undo, a rescan would be GREEN again (state round-trip)', function () {
 
     expect($result->outcome)->toBe(ScanOutcome::Green);
 });
+
+it('shows a human check-in time and provider name instead of raw values', function () {
+    $attendee = makeDetailAttendee($this->site, $this->event, [
+        'provider' => 'tickets-commerce',
+        'checked_in' => true,
+        'checked_in_at' => now()->subMinutes(5)->toIso8601ZuluString(),
+        'checked_in_by' => 'Front Door iPad',
+    ]);
+
+    detailFor($attendee)
+        ->assertSee('5 minutes ago via Front Door iPad')
+        ->assertSee('Tickets Commerce')
+        ->assertDontSee('tickets-commerce');
+});
