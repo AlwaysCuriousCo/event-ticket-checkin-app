@@ -59,7 +59,7 @@
         <native:column class="w-full gap-2">
             <native:text class="text-sm font-semibold text-zinc-500">THIS DEVICE</native:text>
 
-            <native:outlined-text-input native:model="deviceName" label="Device name"
+            <native:outlined-text-input native:model.debounce.150ms="deviceName" label="Device name"
                                         placeholder="Front Gate iPhone" />
             <native:text class="text-xs text-zinc-500">
                 Sent with every check-in so the site shows which door it came from. Currently recorded as “{{ $deviceIdentity }}”.

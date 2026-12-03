@@ -28,14 +28,16 @@
             </native:row>
         @endunless
 
-        <native:outlined-text-input native:model="siteUrl" label="Site address"
+        {{-- Debounced, not live: live sync echoes every keystroke back from PHP, and a stale
+             echo arriving mid-typing overwrites the field (dropped characters). --}}
+        <native:outlined-text-input native:model.debounce.150ms="siteUrl" label="Site address"
                                     placeholder="https://example.com" keyboard="url" :disabled="$busy" />
 
-        <native:outlined-text-input native:model="username" label="Username"
+        <native:outlined-text-input native:model.debounce.150ms="username" label="Username"
                                     placeholder="username" :disabled="$busy" />
 
         <native:column class="w-full gap-2">
-            <native:outlined-text-input native:model="password" label="Application password"
+            <native:outlined-text-input native:model.debounce.150ms="password" label="Application password"
                                         placeholder="xxxx xxxx xxxx xxxx" secure :disabled="$busy" />
             <native:text class="text-xs text-zinc-500">
                 Create one in Users → Profile → Application Passwords.

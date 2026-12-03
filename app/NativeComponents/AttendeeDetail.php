@@ -5,6 +5,8 @@ namespace App\NativeComponents;
 use App\Models\Attendee;
 use App\Models\Event;
 use App\Services\CheckinService;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Native\Mobile\Attributes\On;
 use Native\Mobile\Edge\NativeComponent;
@@ -114,12 +116,20 @@ class AttendeeDetail extends NativeComponent
         $this->name = $this->attendee->holder_name;
         $this->email = $this->attendee->holder_email;
         $this->ticket = (string) $this->attendee->ticket_name;
-        $this->provider = (string) $this->attendee->provider;
+        $this->provider = match ((string) $this->attendee->provider) {
+            'rsvp' => 'RSVP',
+            'woo' => 'WooCommerce',
+            default => Str::headline((string) $this->attendee->provider), // tickets-commerce → Tickets Commerce
+        };
         $this->orderStatus = $this->attendee->order_status;
         $this->checkedIn = $this->attendee->checked_in;
         $this->eligible = $this->attendee->isEligibleForCheckin();
         $this->checkedInInfo = $this->checkedIn
-            ? trim(($this->attendee->checked_in_at ?? '').' '.($this->attendee->checked_in_by ? "via {$this->attendee->checked_in_by}" : ''))
+            ? trim(sprintf(
+                '%s%s',
+                $this->attendee->checked_in_at ? rescue(fn () => Carbon::parse($this->attendee->checked_in_at)->diffForHumans(), $this->attendee->checked_in_at, false) : '',
+                $this->attendee->checked_in_by ? " via {$this->attendee->checked_in_by}" : '',
+            ))
             : '';
     }
 

@@ -58,8 +58,8 @@
                 @endforeach
             </native:column>
 
-            <native:outlined-text-input native:model="name" label="Attendee name" placeholder="Full name" />
-            <native:outlined-text-input native:model="email" label="Email (optional)" placeholder="name@example.com" />
+            <native:outlined-text-input native:model.debounce.150ms="name" label="Attendee name" placeholder="Full name" />
+            <native:outlined-text-input native:model.debounce.150ms="email" label="Email (optional)" placeholder="name@example.com" />
 
             <native:column class="w-full gap-2">
                 <native:text class="text-sm font-semibold text-zinc-700">Payment</native:text>

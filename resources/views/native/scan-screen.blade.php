@@ -6,6 +6,8 @@
         $dark = $phase === 'green' ? 'text-green-700' : 'text-amber-700';
     @endphp
     <native:column class="w-full h-full items-center justify-center p-4 {{ $dim }}">
+        {{-- Required: under AppLayout a frame without a top bar tears down the tab's nav stack and renders blank. --}}
+        <native:top-bar title="Scan" subtitle="{{ $contextLabel }}" :back="! $anyEvent" />
         <native:pressable ref="result-{{ $phase }}" class="w-full gap-3 p-6 rounded-3xl {{ $bg }}" @tap="dismiss">
             <native:row class="w-full items-center justify-between">
                 <native:column class="px-3 py-1 rounded-full bg-white/25">
@@ -71,6 +73,8 @@
     </native:column>
 @elseif ($phase === 'red')
     <native:column class="w-full h-full items-center justify-center p-4 bg-red-950">
+        {{-- Required: under AppLayout a frame without a top bar tears down the tab's nav stack and renders blank. --}}
+        <native:top-bar title="Scan" subtitle="{{ $contextLabel }}" :back="! $anyEvent" />
         <native:pressable ref="result-red" class="w-full gap-3 p-6 rounded-3xl bg-red-600" @tap="dismiss">
             <native:row class="w-full">
                 <native:column class="px-3 py-1 rounded-full bg-white/25">
